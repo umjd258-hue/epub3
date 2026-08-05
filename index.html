@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <title>EPUBよも〜ね</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+    <section id="welcome" class="welcome">
+      <div class="welcome-card">
+        <div class="book-mark" aria-hidden="true">よ</div>
+        <h1>EPUBよも〜ね</h1>
+        <p>端末の中だけで読める、シンプルなEPUBリーダーです。</p>
+        <label class="primary-button">EPUBを開く<input id="fileInput" type="file" accept=".epub,application/epub+zip"></label>
+        <p class="privacy-note">選んだ本はアップロードされません。画面を閉じると本と読書位置は失われます。</p>
+      </div>
+    </section>
+
+    <section id="reader" class="reader hidden" aria-label="読書画面">
+      <header id="topBar" class="top-bar reader-chrome">
+        <button id="closeBook" class="text-button" type="button">‹ 本を閉じる</button>
+        <h1 id="bookTitle">EPUBよも〜ね</h1>
+        <button id="openSettings" class="icon-button" type="button" aria-label="設定">⚙︎</button>
+      </header>
+      <div id="viewport" class="viewport">
+        <iframe id="bookFrame" title="EPUB本文" sandbox="allow-same-origin"></iframe>
+        <button id="tapPrev" class="tap-zone tap-prev" type="button" aria-label="前のページ"></button>
+        <button id="tapNext" class="tap-zone tap-next" type="button" aria-label="次のページ"></button>
+        <div id="loading" class="loading hidden" role="status">読み込み中…</div>
+      </div>
+      <aside id="toolPanel" class="tool-panel reader-chrome">
+        <div class="tool-row">
+          <button id="openToc" type="button">目次</button>
+          <button id="openSearch" type="button">検索</button>
+          <span id="pageIndicator">1 / 1</span>
+        </div>
+        <div class="progress-row">
+          <button id="prevPage" type="button" aria-label="前のページ">◀</button>
+          <input id="progress" type="range" min="0" max="0" value="0" aria-label="読書位置">
+          <button id="nextPage" type="button" aria-label="次のページ">▶</button>
+        </div>
+      </aside>
+    </section>
+
+    <section id="settings" class="sheet hidden" aria-label="設定画面">
+      <header class="sheet-header"><button id="closeSettings" class="text-button" type="button">‹ 戻る</button><h2>アイテム設定</h2><span></span></header>
+      <div class="settings-list">
+        <h3>名称設定</h3>
+        <label class="setting-row"><span>表示名称</span><input id="displayTitle" type="text" maxlength="100"></label>
+        <h3>用紙設定</h3>
+        <label class="setting-row"><span>余白</span><select id="marginSetting"><option value="16">狭い</option><option value="32" selected>標準</option><option value="52">広い</option></select></label>
+        <h3>表示設定</h3>
+        <label class="setting-row"><span>読む方向</span><select id="directionSetting"><option value="ltr">左→右</option><option value="rtl">右→左</option><option value="ttb">上→下</option></select></label>
+        <label class="setting-row"><span>ページ間隔</span><select id="gapSetting"><option value="12">狭い</option><option value="28" selected>標準</option><option value="48">広い</option></select></label>
+        <label class="setting-row"><span>見開き時の表紙</span><select id="coverSetting"><option value="single" selected>単独表示</option><option value="spread">見開き</option></select></label>
+        <label class="setting-row"><span>横画面</span><select id="spreadSetting"><option value="single">1ページ</option><option value="spread" selected>見開き</option></select></label>
+        <label class="setting-row"><span>文字サイズ</span><input id="fontSizeSetting" type="range" min="75" max="180" step="5" value="100"><output id="fontSizeOutput">100%</output></label>
+        <label class="setting-row"><span>フォント</span><select id="fontSetting"><option value="serif">明朝体</option><option value="sans-serif">ゴシック体</option></select></label>
+        <label class="setting-row"><span>行間</span><select id="lineHeightSetting"><option value="1.5">狭い</option><option value="1.8" selected>標準</option><option value="2.2">広い</option></select></label>
+      </div>
+    </section>
+
+    <dialog id="tocDialog"><header><h2>目次</h2><button data-close="tocDialog" type="button">閉じる</button></header><nav id="tocList"></nav></dialog>
+    <dialog id="searchDialog"><header><h2>本文検索</h2><button data-close="searchDialog" type="button">閉じる</button></header><form id="searchForm"><input id="searchInput" type="search" placeholder="検索する言葉" required><button type="submit">検索</button></form><p id="searchStatus"></p><ol id="searchResults"></ol></dialog>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
